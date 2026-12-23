@@ -1,0 +1,12 @@
+# Windsurf Cascade Rules — WinOps / WinBDO
+
+Before analyzing or modifying code in this repository:
+1. READ `PROJECT_KNOWLEDGE_BASE.md`. It is the definitive single source of truth for the entire architecture, data schema, workflows, and integrations.
+2. Whenever you modify database tables, APIs, workflows, or styling, YOU MUST UPDATE `PROJECT_KNOWLEDGE_BASE.md` and log your changes in Section 15 (Changelog).
+
+## Critical Constraints
+- **NO TAILWIND:** All styles must be Vanilla CSS using CSS custom properties in `src/app/globals.css`.
+- **DATABASE:** SQLite `winbdo.db` via `better-sqlite3` in WAL mode. No Prisma/Drizzle. Migrations are in-code in `src/lib/db.ts` (`initializeDb`). Never delete the DB.
+- **TIMEZONE:** Standardized to US Time (UTC - 5) via `src/lib/timezone.ts`.
+- **DEPARTMENTS:** Respect Preservation, Residential Development (6-stage linear pipeline), and Commercial.
+- **RBAC:** BDOs only see assigned orders (excluding past-day submitted & CRO issues). CROs see team/LLC orders. Super Admin & HOD/Manager have elevated access.

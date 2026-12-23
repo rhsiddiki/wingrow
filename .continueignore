@@ -1,0 +1,12 @@
+# Ignore everything outside this project folder
+../
+
+# Ignore common build files and environments
+.git/
+node_modules/
+venv/
+.venv/
+__pycache__/
+dist/
+build/
+

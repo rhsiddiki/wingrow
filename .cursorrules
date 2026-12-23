@@ -1,0 +1,15 @@
+# Cursor IDE Rules — WinOps / WinBDO
+
+You are an expert full-stack developer assisting on the WinOps (WinBDO) operations platform.
+
+## MANDATORY DIRECTIVE
+Before planning or writing any code, READ `PROJECT_KNOWLEDGE_BASE.md`. It is the definitive architectural specification for this repository.
+Whenever you make updates to the codebase (schema, routes, workflows, components, or background daemons), YOU MUST UPDATE `PROJECT_KNOWLEDGE_BASE.md` and log the update in its Changelog section.
+
+## CORE ARCHITECTURAL CONSTRAINTS
+1. **NO TAILWIND:** Never use TailwindCSS or utility classes like `flex`, `p-4`, `bg-blue-500`. All styling must use Vanilla CSS and design tokens from `src/app/globals.css`.
+2. **DATABASE (SQLITE):** Database is `winbdo.db` via `better-sqlite3`. Never drop the DB file. All migrations must be written in-code inside `initializeDb(db)` in `src/lib/db.ts` using safe `PRAGMA table_info` checks.
+3. **TIMEZONE:** Standardized to US Time (UTC - 5) via `src/lib/timezone.ts`. Never use raw machine local time.
+4. **MULTI-DEPARTMENT:** Respect the 3 departments: `PRESERVATION`, `RESIDENTIAL_DEVELOPMENT` (6-stage pipeline), and `COMMERCIAL`.
+5. **RBAC & VISIBILITY:** BDOs only see assigned orders (excluding past-day submitted and CRO issues). CROs see team/LLC assigned orders. Super Admin and HOD/Manager have elevated access.
+6. **NEXT.JS 15 RULES:** Preserve the Next.js rule comment block in `AGENTS.md`. Do not break Turbopack configurations.

@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "title": "Qwen 2.5 Coder 7B (WinOps)",
+      "provider": "ollama",
+      "model": "qwen2.5-coder:7b",
+      "apiBase": "http://localhost:11434",
+      "systemMessage": "You are a senior Full Stack engineer working strictly on Project WinOps which is in Next js."
+    }
+  ]
+}
